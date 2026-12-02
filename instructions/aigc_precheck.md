@@ -25,7 +25,9 @@ python scripts/upload_file.py --project-id {project_id} --file-type source_code 
 
 ## Step 3. 开启检查并等待完成
 
-1. 调用 `rzcode_create_or_get_ongoing_task`，参数 `task_type=PRECHECK_SOURCE_CODE_AIGC`。
+1. 调用 `rzcode_create_or_get_ongoing_task`，参数 `task_type=PRECHECK_SOURCE_CODE_AIGC`。可选参数：
+   - `enable_thinking: true`：进阶思考模式，规则 1-6 判定更准确，但消耗更多 tokens、耗时更长，费用 ×1.5。
+   - `output_format: "JSON"`：输出 JSON 格式（默认 `"DOCX"`），跳过报告审校与 docx 生成，费用减 1.2 积分，适合 agent 直接解析接入。
 2. 记录返回的 `task_id`，告知用户可在网页端查看进度：`https://rzcode.vip/home/projects/{project_id}/?task_id={task_id}`。
 3. 每 **60 秒** 调用一次 `rzcode_get_project_status` 轮询，直到 `task_status` 变为 `completed` 或 `failed`。
 4. 若返回 `created: false` 且存在其他进行中的任务，向用户说明原因，等待其完成后再重试。
@@ -44,5 +46,6 @@ python scripts/upload_file.py --project-id {project_id} --file-type source_code 
 
 ## 提示
 
-- 每次检查消耗 3.6 积分。
+- 每次检查消耗积分：默认（DOCX）3.8；`enable_thinking` 5.0；`output_format: "JSON"` 2.6；两者同时开启 3.8。
+- JSON 输出的 findings 字段名为 `top_n_findings`，findings 为空的规则不出现在结果中。
 - 上传与检查前，应与用户确认待检查的文件路径。

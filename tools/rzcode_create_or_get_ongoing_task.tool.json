@@ -18,6 +18,15 @@
       "additional_requirement": {
         "type": "string",
         "description": "Optional text requirement (max 500 characters)"
+      },
+      "enable_thinking": {
+        "type": "boolean",
+        "description": "PRECHECK_SOURCE_CODE_AIGC only. Enable advanced thinking mode for more accurate results (rules 1-6 cost 1.5x, 5 credits total, slower)."
+      },
+      "output_format": {
+        "type": "string",
+        "enum": ["DOCX", "JSON"],
+        "description": "PRECHECK_SOURCE_CODE_AIGC only. Output format, default DOCX. JSON skips report review/docx generation (1.2 credits less) and returns machine-readable findings for agent integration."
       }
     },
     "required": ["project_id", "task_type"]
